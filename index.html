@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Grand Theft Auto VI</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none;font-family:"Segoe UI",Arial,sans-serif}
+video{position:fixed;inset:0;width:100vw;height:100vh;background:#000;display:none}
+#v1,#v2{object-fit:cover}#v3{object-fit:contain}
+#stage{position:fixed;left:50%;top:50%;width:min(100vw,177.78vh);height:min(56.25vw,100vh);transform:translate(-50%,-50%);display:none;container-type:inline-size}
+#stage img.bg{width:100%;height:100%;display:block}
+#bar{position:absolute;left:4.2%;width:21%;height:7%;transform:translateY(-50%);mix-blend-mode:screen;opacity:.9;transition:top .08s}
+.item{position:absolute;left:4%;width:23%;height:5.6%;transform:translateY(-50%);cursor:pointer}
+#extra{position:absolute;left:6.1%;transform:translateY(-50%);color:#fff;font-size:1.75cqw;white-space:nowrap;pointer-events:none}
+#toast{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:14px 28px;border:2px solid #f0f;border-radius:8px;font-size:22px;display:none;z-index:30}
+#start{position:fixed;inset:0;background:#000;color:#fff;display:none;align-items:center;justify-content:center;font-size:28px;cursor:pointer;z-index:40}
+#auth{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:20;background:radial-gradient(circle at 50% 30%,#a02fd0aa,#1a0a33ee 70%),#000;color:#fff}
+#box{width:min(420px,90vw);background:#150a2bdd;border:2px solid #f0f;border-radius:14px;padding:28px;box-shadow:0 0 40px #f0f8}
+#box h1{margin:0 0 18px;text-align:center;font-size:26px;letter-spacing:2px;text-shadow:0 0 12px #f0f}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tab{flex:1;text-align:center;padding:10px;border:1px solid #f0f8;border-radius:8px;cursor:pointer;opacity:.6}
+.tab.on{background:linear-gradient(90deg,#d34bff,#7b2fd0);opacity:1}
+#box input{width:100%;box-sizing:border-box;margin-bottom:12px;padding:12px;border-radius:8px;border:1px solid #a6f;background:#0008;color:#fff;font-size:16px;cursor:text}
+#go{width:100%;padding:13px;border:0;border-radius:8px;background:linear-gradient(90deg,#ff4fd8,#8a3ffc);color:#fff;font-size:18px;cursor:pointer;margin-top:4px}
+#hint{text-align:center;margin-top:14px;font-size:13px;opacity:.6}
+#fly{position:fixed;inset:0;background:#edf8fe;display:none;z-index:25;overflow:hidden}
+#mapw{position:absolute;top:0;height:100vh;width:100vh;left:calc((100vw - 100vh)/2)}
+#mapw img{width:100%;height:100%;display:block}
+#pin{position:absolute;left:68.1%;top:72.4%;width:1.6%;height:1.6%;margin:-.8% 0 0 -.8%;border-radius:50%;background:#f0f;box-shadow:0 0 0 0 #f0f;animation:pl 1s infinite}
+@keyframes pl{to{box-shadow:0 0 0 2.5vh #f0f0}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#cap{position:absolute;top:5%;width:100%;text-align:center;font-size:3.2vh;color:#7b2fd0;font-weight:700;letter-spacing:2px}
+#load{position:fixed;inset:0;background:#000;display:none;z-index:25}
+#load img{width:100%;height:100%;object-fit:cover;display:block}
+#lb{position:absolute;left:10%;right:10%;bottom:7%;color:#fff;text-shadow:0 0 8px #000}
+#lt{font-size:2.6vh;margin-bottom:1vh;display:flex;justify-content:space-between}
+#lbar{height:1.6vh;border:2px solid #fff;border-radius:99px;background:#0006;overflow:hidden}
+#lfill{height:100%;width:0;background:linear-gradient(90deg,#ff4fd8,#8a3ffc)}
+#world{position:fixed;inset:0;background:#000;display:none;z-index:25}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#whint{position:absolute;left:2.2vh;top:2vh;color:#fff;opacity:.7;font-size:2vh}
+</style></head><body>
+<video id="v1" src="intro1.mp4" playsinline></video>
+<video id="v2" src="intro2.mp4" playsinline></video>
+<video id="v3" src="intro3.mp4" playsinline></video>
+<div id="stage"><img class="bg" src="menu.jpg"><img id="bar" src="bar.png"><div id="extra">Стрелочки перевёл</div></div>
+<div id="auth"><div id="box"><h1>GRAND THEFT AUTO VI</h1>
+<div class="tabs"><div class="tab on" id="t0">Вход</div><div class="tab" id="t1">Регистрация</div></div>
+<input id="em" placeholder="Логин или почта" autocomplete="off"><input id="pw" type="password" placeholder="Пароль"><input id="pw2" type="password" placeholder="Повторите пароль" style="display:none">
+<button id="go">Войти</button><div id="hint">Esc — назад в меню</div></div></div>
+<div id="fly"><div id="mapw"><img src="map.jpg"><div id="pin"></div></div><div id="cap">Летим в Вайс-Сити...</div><div id="flash"></div></div>
+<div id="load"><img src="loading.jpg"><div id="lb"><div id="lt"><span id="ltx">Загрузка...</span><span id="lp">0%</span></div><div id="lbar"><div id="lfill"></div></div></div></div>
+<div id="world"><canvas id="cv"></canvas><div id="whint">WASD / стрелки — идти, Shift — бежать, мышь (зажать) — камера, колесо — зум, Esc — меню</div></div>
+<div id="toast"></div><div id="start">Нажмите, чтобы запустить GTA VI</div>
+<script src="human.js"></script>
+<script>
+const $=id=>document.getElementById(id),v1=$('v1'),v2=$('v2'),v3=$('v3'),st=$('stage'),bar=$('bar'),auth=$('auth');
+const N=7,ys=[490,544,597,651,704,756,809].map(y=>y/941*100);
+$('extra').style.top=ys[6]+'%';
+const jokes=['Загрузка GTA VI... осталось примерно 500 лет','Ошибка 404: Рокстар не найден','Это шуточный порт :) Настоящая GTA VI ещё не вышла на ПК','Недостаточно денег. Купите Shark Card','Разработчики всё ещё пилят GTA VI'];
+let sel=0,ji=0,mode='intro',reg=false;
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='item';d.style.top=ys[i]+'%';d.onmouseenter=()=>pick(i);d.onclick=()=>act(i);st.appendChild(d)}
+function pick(i){sel=(i+N)%N;bar.style.top=ys[sel]+'%'}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',2800)}
+function hideAll(){[v1,v2,v3].forEach(v=>{v.pause();v.style.display='none'});st.style.display='none';auth.style.display='none';$('fly').style.display='none';$('load').style.display='none';$('world').style.display='none'}
+function menu(){hideAll();mode='menu';st.style.display='block';pick(sel)}
+function showAuth(){hideAll();mode='auth';auth.style.display='flex';setTab(false);$('em').focus()}
+function setTab(r){reg=r;$('t0').classList.toggle('on',!r);$('t1').classList.toggle('on',r);$('pw2').style.display=r?'block':'none';$('go').textContent=r?'Подтвердить':'Войти'}
+$('t0').onclick=()=>setTab(false);$('t1').onclick=()=>setTab(true);
+function submit(){if(!$('em').value||!$('pw').value)return toast('Заполните все поля');
+ if(reg&&$('pw').value!==$('pw2').value)return toast('Пароли не совпадают');
+ if(reg)return fly();toast('Неверный пароль. Ну или сервера Rockstar упали')}
+$('go').onclick=submit;
+
+const FX=.681,FY=.724,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function fly(){hideAll();mode='fly';loadModel();$('fly').style.display='block';const mw=$('mapw'),fl=$('flash');
+ mw.style.transformOrigin=FX*100+'% '+FY*100+'%';mw.style.transform='none';fl.style.opacity=0;
+ const W=innerWidth,H=innerHeight,px=(W-H)/2+FX*H,py=FY*H,S=22,T0=performance.now()+1200,D=3800;
+ (function f(now){if(mode!='fly')return;let t=Math.min(Math.max((now-T0)/D,0),1),e=ease(t);
+  mw.style.transform='translate('+(e*(W/2-px))+'px,'+(e*(H/2-py))+'px) scale('+Math.pow(S,e)+')';
+  fl.style.opacity=t>.82?(t-.82)/.18:0;
+  if(t<1)requestAnimationFrame(f);else loadScreen()})(performance.now())}
+function loadScreen(){hideAll();mode='load';$('load').style.display='block';$('lfill').style.width='0';
+ let p=0,last=performance.now();const lp=$('lp'),lt=$('ltx');lt.textContent='Загрузка...';
+ (function f(now){if(mode!='load')return;const dt=Math.min((now-last)/1000,.1);last=now;p+=dt*(p<60?9:p<90?7:2.5);
+  if(!modelOk&&p>95)p=95;if(p>=100)p=100;$('lfill').style.width=p+'%';lp.textContent=Math.floor(p)+'%';
+  if(p>=100){lt.textContent='Готово!';setTimeout(()=>{if(mode=='load')startGame()},600);return}
+  requestAnimationFrame(f)})(last)}
+
+const keys={};
+let modelP=null,modelOk=false;
+function loadModel(){if(modelP)return modelP;
+ modelP=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='model.js';sc.onload=res;sc.onerror=()=>rej(new Error('model.js'));document.head.appendChild(sc)})
+  .then(()=>{Human.init($('cv'));return Human.load(window.HUMAN_B64);}).then(()=>{window.HUMAN_B64=null;modelOk=true}).catch(e=>{modelP=null;console.error(e);toast('Не удалось загрузить модель')});
+ return modelP}
+// позиция/направление персонажа и камера (без анимаций: модель статична, только перемещается)
+let hx=0,hz=0,face=0,yaw=Math.PI,pitch=.2,dist=4.2,drag=false;
+const cv=$('cv');
+function sizeCv(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+addEventListener('resize',sizeCv);
+cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+cv.addEventListener('pointerup',()=>{drag=false;cv.style.cursor='grab'});
+cv.addEventListener('pointermove',e=>{if(!drag)return;yaw-=e.movementX*.006;pitch=Math.max(-.2,Math.min(1.3,pitch+e.movementY*.005))});
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(1.8,Math.min(12,dist+e.deltaY*.004))},{passive:false});
+function startGame(){hideAll();mode='game';$('world').style.display='block';sizeCv();
+ for(const k in keys)delete keys[k];
+ let last=performance.now();
+ (function f(now){if(mode!='game')return;const dt=Math.min((now-last)/1000,.1);last=now;
+  let fw=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),sd=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  if(fw||sd){const sp=(keys.ShiftLeft||keys.ShiftRight?5.2:1.9)*dt;
+   let dx=-Math.sin(yaw)*fw+Math.cos(yaw)*sd,dz=-Math.cos(yaw)*fw-Math.sin(yaw)*sd;const l=Math.hypot(dx,dz);dx/=l;dz/=l;
+   hx+=dx*sp;hz+=dz*sp;face=Math.atan2(dx,dz)}
+  const ty=1.1,cx=hx+Math.sin(yaw)*Math.cos(pitch)*dist,cy=ty+Math.sin(pitch)*dist,cz=hz+Math.cos(yaw)*Math.cos(pitch)*dist;
+  Human.draw(cv.width,cv.height,[hx,hz],face,{eye:[cx,Math.max(.1,cy),cz],target:[hx,ty,hz]});
+  requestAnimationFrame(f)})(last)}
+function playVid(v,next){hideAll();v.style.display='block';v.currentTime=0;v.onended=next;const p=v.play();
+ if(p)p.catch(()=>{const s=$('start');s.style.display='flex';s.onclick=()=>{s.style.display='none';v.play()}})}
+function act(i){
+ if(i==0||i==1)return showAuth();
+ if(i==6){mode='video';return playVid(v3,menu)}
+ if(i==5){try{window.close()}catch(e){}location.href='about:blank';return}
+ toast(jokes[ji++%jokes.length])}
+document.addEventListener('keydown',e=>{
+ if(mode=='game'){keys[e.code]=1;if(e.key.startsWith('Arrow')||e.code=='Space')e.preventDefault()}
+ if(e.key=='Escape'){if(mode=='menu')act(5);else menu();return}
+ if(mode=='auth'){if(e.key=='Enter')submit();return}
+ if(mode!='menu')return;
+ if(e.key=='ArrowDown'){pick(sel+1);e.preventDefault()}else if(e.key=='ArrowUp'){pick(sel-1);e.preventDefault()}else if(e.key=='Enter')act(sel)});
+addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+document.addEventListener('keyup',e=>{delete keys[e.code]});
+document.addEventListener('mousemove',()=>{document.body.style.cursor='default'});
+function intro(v,next){hideAll();v.style.display='block';const p=v.play();v.onended=next;
+ if(p)p.catch(()=>{const s=$('start');s.style.display='flex';s.onclick=()=>{s.style.display='none';v.play()}})}
+v1.onerror=()=>intro(v2,menu);v2.onerror=menu;
+intro(v1,()=>intro(v2,menu));
+</script></body></html>

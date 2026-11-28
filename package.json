@@ -1,0 +1,59 @@
+{
+  "name": "gta-vi-joke-port",
+  "version": "1.0.0",
+  "description": "GTA VI — шуточный порт на ПК",
+  "author": "GTA VI Joke Port",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.gta6.jokeport",
+    "productName": "GTA VI",
+    "icon": "GTA_VI.ico",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "human.js",
+      "model.js",
+      "*.mp4",
+      "*.jpg",
+      "*.png",
+      "GTA_VI.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "GTA_VI.ico",
+      "artifactName": "GTA_VI_Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GTA VI",
+      "runAfterFinish": true,
+      "installerIcon": "GTA_VI.ico",
+      "uninstallerIcon": "GTA_VI.ico",
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "language": "1049"
+    }
+  }
+}
